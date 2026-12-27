@@ -5,7 +5,7 @@ A beginner machine learning project in R that predicts whether a student has **h
 > **Note:** the data is **simulated**. The relationships were written into the generator script, so the results show the method and are not findings about real students.
 
 ## Website
-![Website screenshot](output/website.png)
+![Website screenshot](website.png)
 
 Open `index.html` in a browser. R trains the models and saves `results.js`; JavaScript uses those values for the live prediction.
 
