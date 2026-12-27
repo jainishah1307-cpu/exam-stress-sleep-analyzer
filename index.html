@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SleepWise | Exam Stress Analyzer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <b>🌙 SleepWise</b>
+  <div>
+    <a href="#home">Home</a><a href="#habits">Habits</a><a href="#check">Check Stress</a><a href="#insights">Insights</a><a href="#models">Models</a><a href="#about">About</a>
+    <button id="themeBtn" aria-label="Switch dark mode">🌓</button>
+  </div>
+</nav>
+
+<header id="home" class="page">
+  <h1>Exam Stress &amp; Sleep Impact Analyzer</h1>
+  <p>Machine learning in R, showing how daily habits relate to exam stress.</p>
+  <a class="btn" href="#check">Check my stress</a>
+  <div class="stats">
+    <div><b data-count="600">600</b>simulated students</div>
+    <div><b data-count="6">6</b>classifiers</div>
+    <div><b data-count="4">4</b>regression models</div>
+    <div><b data-count="3">3</b>habit groups</div>
+  </div>
+  <div class="steps">
+    <a href="#check"><span>🎚️</span><b>1. Enter habits</b>Move five sliders</a>
+    <a href="#models"><span>🤖</span><b>2. R models learn</b>Compare the results</a>
+    <a href="#insights"><span>📊</span><b>3. Explore data</b>See the patterns</a>
+  </div>
+</header>
+
+<section id="habits" class="page">
+  <h2>Healthy Habits</h2>
+  <input id="search" type="search" placeholder="Search habits...">
+  <div class="cards" id="cards"></div>
+  <div id="habitInfo" class="info">Tap a card to see how that habit changes the model's prediction.</div>
+</section>
+
+<section id="check" class="page">
+  <h2>Check Your Stress</h2>
+  <div class="two">
+    <div class="box">
+      <p class="presets">Try a student:
+        <button data-preset="4,9,6,0,4">🌃 Night before exam</button>
+        <button data-preset="8,5,2,5,0">🌿 Balanced</button>
+        <button data-preset="6,3,8,1,2">📱 Late scroller</button>
+      </p>
+      <div id="sliders"></div>
+    </div>
+    <div class="box center">
+      <div id="ring"><div id="percent"></div></div>
+      <p id="level"></p>
+      <p>Predicted stress score: <b id="score"></b> / 10</p>
+      <p>Habit group: <b id="group"></b></p>
+      <small>Estimated chance of high stress, from a model trained on simulated data.</small>
+    </div>
+  </div>
+</section>
+
+<section id="insights" class="page">
+  <h2>Data Insights</h2>
+  <div class="two">
+    <div class="box"><h3>Average stress score by sleep hours</h3><div id="sleepChart"></div></div>
+    <div class="box"><h3>What matters most (random forest)</h3><div id="impChart"></div></div>
+  </div>
+  <div class="box"><h3>Sleep and stress score for every student</h3><div id="scatter"></div></div>
+</section>
+
+<section id="models" class="page">
+  <h2>Machine Learning Models</h2>
+  <div class="box"><h3>AUC by classifier (higher is better)</h3><div id="aucChart"></div></div>
+  <div class="box"><h3>6 classification models (10-fold cross-validation)</h3>
+    <table><thead><tr><th>Model</th><th>Accuracy</th><th>High stress caught</th><th>AUC</th></tr></thead><tbody id="cvRows"></tbody></table>
+  </div>
+  <div class="box"><h3>Predicting the stress score (regression)</h3>
+    <table><thead><tr><th>Model</th><th>RMSE (lower is better)</th><th>R²</th></tr></thead><tbody id="regs"></tbody></table>
+  </div>
+  <div class="box"><h3>Student habit groups (k-means clustering)</h3>
+    <table><thead><tr><th>Group</th><th>Students</th><th>Sleep</th><th>Study</th><th>Screen</th><th>Exercise</th><th>Caffeine</th><th>Avg stress</th></tr></thead><tbody id="groups"></tbody></table>
+  </div>
+</section>
+
+<section id="about" class="page">
+  <h2>About This Project</h2>
+  <p>Hi, I'm Jaini. Exams often mean late nights and stress, so I chose to explore how sleep and daily habits relate to it.</p>
+  <p>In this project, I use R to compare classification and regression models and to group students with similar habits. The website is built with HTML, CSS and JavaScript.</p>
+  <p>My data is simulated, so the results show how the method works and are not findings about real students. My next step would be to collect an anonymous survey.</p>
+  <p>This is not medical advice. If exam stress feels too much, please talk to someone you trust or a counsellor.</p>
+</section>
+
+<footer>© 2026 SleepWise · Made by Jaini</footer>
+<script src="results.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
