@@ -40,8 +40,8 @@ Rscript R/03_advanced_ml.R
 
 Both models beat the baseline, but still miss many high-stress students.
 
-![Sleep vs stress](output/sleep_vs_stress.png)
-![Feature importance](output/feature_importance.png)
+![Sleep vs stress](sleep_vs_stress.png)
+![Feature importance](feature_importance.png)
 
 ## Next steps
 - Collect real, anonymous survey data with consent
